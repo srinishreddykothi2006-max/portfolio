@@ -1,74 +1,87 @@
-import { portfolioData } from "../data/portfolioData";
+import {
+  FaCode,
+  FaGlobe,
+  FaDatabase,
+  FaBrain,
+} from "react-icons/fa";
 
-const SkillBar = ({ name, level }) => {
+const SkillSection = ({ icon, title, skills }) => {
   return (
-    <div className="mb-4">
-      <div className="flex justify-between mb-1">
-        <span className="text-gray-300">{name}</span>
-        <span className="text-gray-400">{level}%</span>
+    <div className="glow bg-white/5 border border-white/10 rounded-3xl p-8 hover:bg-white/10 transition-all duration-300">
+      {/* Header */}
+      <div className="flex items-center gap-4 mb-6">
+        <div className="text-3xl text-white/80">{icon}</div>
+        <h3 className="text-2xl font-semibold tracking-wide">{title}</h3>
       </div>
-      <div className="w-full bg-white/10 rounded-full h-2">
-        <div
-          className="bg-white h-2 rounded-full"
-          style={{ width: `${level}%` }}
-        ></div>
+
+      {/* Skills */}
+      <div className="flex flex-wrap gap-4">
+        {skills.map((skill, index) => (
+          <span
+            key={index}
+            className="px-5 py-2.5 text-sm md:text-base rounded-full border border-white/20 bg-black/60 hover:bg-white hover:text-black transition-all duration-300"
+          >
+            {skill}
+          </span>
+        ))}
       </div>
     </div>
   );
 };
 
 const Skills = () => {
-  const { programming, web, domains } = portfolioData.skills;
-
   return (
-    <section
-      id="skills"
-      className="min-h-screen bg-black text-white px-6 py-20"
-    >
-      <div className="max-w-5xl mx-auto">
-        <h2 className="text-3xl font-bold mb-10">Skills</h2>
+    <section id="skills" className="min-h-screen px-6 py-28">
+      <div className="max-w-6xl mx-auto">
+        {/* Title */}
+        <h2 className="text-5xl md:text-6xl font-bold text-center mb-6 tracking-tight">
+          Skills
+        </h2>
 
-        <div className="grid md:grid-cols-2 gap-10">
-          <div>
-            <h3 className="text-xl font-semibold mb-6">
-              Programming Languages
-            </h3>
-            {programming.map((skill) => (
-              <SkillBar
-                key={skill.name}
-                name={skill.name}
-                level={skill.level}
-              />
-            ))}
-          </div>
+        <p className="text-gray-400 text-center text-lg mb-20 max-w-2xl mx-auto">
+          A strong foundation in programming, web development, and problem solving,
+          built through continuous learning and practice.
+        </p>
 
-          <div>
-            <h3 className="text-xl font-semibold mb-6">
-              Web Development
-            </h3>
-            {web.map((skill) => (
-              <SkillBar
-                key={skill.name}
-                name={skill.name}
-                level={skill.level}
-              />
-            ))}
-          </div>
+        {/* Skill Cards */}
+        <div className="grid lg:grid-cols-2 gap-10">
+          <SkillSection
+            icon={<FaCode />}
+            title="Programming Languages"
+            skills={["C", "C++", "Java (OOPS)", "Python", "SQL"]}
+          />
+
+          <SkillSection
+            icon={<FaGlobe />}
+            title="Web Development"
+            skills={[
+              "HTML",
+              "CSS",
+              "JavaScript",
+              "React.js",
+              "Tailwind CSS",
+            ]}
+          />
+
+          <SkillSection
+            icon={<FaDatabase />}
+            title="Databases"
+            skills={["MySQL"]}
+          />
+
+          <SkillSection
+            icon={<FaBrain />}
+            title="Domains"
+            skills={[
+              "Full Stack Development",
+              "Data Science",
+              "Competitive Programming",
+            ]}
+          />
         </div>
 
-        <div className="mt-12">
-          <h3 className="text-xl font-semibold mb-4">Domains</h3>
-          <div className="flex flex-wrap gap-3">
-            {domains.map((domain) => (
-              <span
-                key={domain}
-                className="px-4 py-2 border border-white/20 rounded-full text-gray-300"
-              >
-                {domain}
-              </span>
-            ))}
-          </div>
-        </div>
+        {/* Divider */}
+        <div className="h-px bg-gradient-to-r from-transparent via-white/30 to-transparent my-28"></div>
       </div>
     </section>
   );

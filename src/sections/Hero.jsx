@@ -1,50 +1,69 @@
-import { motion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
+import { useState } from "react";
 import { portfolioData } from "../data/portfolioData";
 
 const Hero = () => {
-  const { name, role, tagline, location, email } = portfolioData.hero;
+  const [showDownload, setShowDownload] = useState(false);
 
   return (
-    <section className="h-screen flex items-center justify-center bg-black text-white px-6">
-      <div className="text-center max-w-3xl">
-        <motion.h1
-          initial={{ opacity: 0, y: 40 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
-          className="text-4xl md:text-6xl font-bold"
-        >
-          {name}
-        </motion.h1>
+    <section className="min-h-screen flex items-center justify-center text-center px-6">
+      <motion.div
+        initial={{ opacity: 0, y: 40 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 1 }}
+      >
+        <h1 className="text-5xl md:text-7xl font-bold tracking-tight">
+          {portfolioData.name}
+        </h1>
 
-        <motion.p
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.3 }}
-          className="mt-4 text-xl text-gray-400"
-        >
-          {role}
-        </motion.p>
+        <p className="mt-6 text-xl text-gray-400">
+          {portfolioData.role}
+        </p>
 
-        <p className="mt-6 text-gray-300">{tagline}</p>
+        <p className="mt-10 max-w-2xl mx-auto text-gray-300">
+          {portfolioData.tagline}
+        </p>
 
-        <div className="mt-8 flex justify-center gap-4">
-          <a
-            href={`mailto:${email}`}
-            className="px-6 py-3 bg-white text-black rounded-lg font-semibold hover:bg-gray-200 transition"
-          >
-            Contact Me
-          </a>
+        {/* Buttons */}
+        <div className="mt-14 flex flex-col items-center gap-6">
+          <div className="flex flex-col sm:flex-row gap-6">
+            <a
+              href="#projects"
+              className="px-8 py-4 rounded-full border border-white/30 text-white
+              hover:bg-white hover:text-black transition-all duration-300"
+            >
+              View My Work
+            </a>
 
-          <a
-            href="#projects"
-            className="px-6 py-3 border border-white rounded-lg hover:bg-white hover:text-black transition"
-          >
-            View Projects
-          </a>
+            <button
+              onClick={() => setShowDownload((prev) => !prev)}
+              className="px-8 py-4 rounded-full border border-white/30 text-white
+              hover:bg-white hover:text-black transition-all duration-300"
+            >
+              Resume
+            </button>
+          </div>
+
+          {/* Download Resume (only after click) */}
+          <AnimatePresence>
+            {showDownload && (
+              <motion.a
+                href="/resume.pdf"
+                download
+                initial={{ opacity: 0, y: -10 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -10 }}
+                transition={{ duration: 0.25 }}
+                onClick={() => setShowDownload(false)}
+                className="px-6 py-3 rounded-lg bg-white text-black font-medium
+                hover:bg-gray-200 transition-all"
+              >
+                Download Resume
+              </motion.a>
+            )}
+          </AnimatePresence>
         </div>
-
-        <p className="mt-6 text-sm text-gray-500">{location}</p>
-      </div>
+      </motion.div>
     </section>
   );
 };

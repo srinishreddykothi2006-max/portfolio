@@ -1,58 +1,77 @@
+import { motion } from "framer-motion";
 import { portfolioData } from "../data/portfolioData";
 
 const Projects = () => {
-  const { projects } = portfolioData;
-
   return (
-    <section
-      id="projects"
-      className="min-h-screen bg-black text-white px-6 py-20"
-    >
+    <section id="projects" className="py-32 px-6">
       <div className="max-w-6xl mx-auto">
-        <h2 className="text-3xl font-bold mb-12">Projects</h2>
 
-        <div className="grid md:grid-cols-2 gap-8">
-          {projects.map((project, index) => (
-            <div
-              key={index}
-              className="border border-white/10 rounded-xl p-6 hover:border-white/30 transition"
+        {/* Heading */}
+        <motion.h2
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6 }}
+          viewport={{ once: true }}
+          className="text-5xl md:text-6xl font-bold text-center mb-20 tracking-tight"
+        >
+          Projects
+        </motion.h2>
+
+        {/* Projects Grid */}
+        <div className="grid md:grid-cols-2 gap-10">
+          {portfolioData.projects.map((p, i) => (
+            <motion.div
+              key={i}
+              initial={{ opacity: 0, y: 40 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: i * 0.1 }}
+              viewport={{ once: true }}
+              className="group p-8 rounded-3xl bg-white/5 border border-white/10
+              hover:bg-white/10 hover:-translate-y-2 hover:shadow-[0_0_30px_rgba(255,255,255,0.08)]
+              transition-all duration-300"
             >
-              <h3 className="text-xl font-semibold mb-3">
-                {project.title}
+              {/* Title */}
+              <h3 className="text-2xl font-semibold mb-4">
+                {p.title}
               </h3>
 
-              <p className="text-gray-400 mb-4">
-                {project.description}
+              {/* Description */}
+              <p className="text-gray-400 mb-6 leading-relaxed">
+                {p.description}
               </p>
 
-              <div className="flex flex-wrap gap-2 mb-6">
-                {project.tech.map((tech) => (
+              {/* Tech Stack */}
+              <div className="flex flex-wrap gap-3 mb-6">
+                {p.tech?.map((t, idx) => (
                   <span
-                    key={tech}
-                    className="px-3 py-1 text-sm border border-white/20 rounded-full text-gray-300"
+                    key={idx}
+                    className="px-4 py-1.5 rounded-full bg-black/60 border border-white/20
+                    text-sm text-gray-300 group-hover:text-white transition"
                   >
-                    {tech}
+                    {t}
                   </span>
                 ))}
               </div>
 
-              {project.link ? (
+              {/* Project Link (SAFE) */}
+              {p.link ? (
                 <a
-                  href={project.link}
+                  href={p.link}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-block px-5 py-2 border border-white rounded-lg hover:bg-white hover:text-black transition"
+                  className="inline-block text-sm text-gray-300 underline hover:text-white transition"
                 >
-                  View Project
+                  View Project →
                 </a>
               ) : (
-                <span className="text-gray-500 text-sm">
-                  Private / Academic Project
+                <span className="text-sm text-gray-500">
+                  Private / In Progress
                 </span>
               )}
-            </div>
+            </motion.div>
           ))}
         </div>
+
       </div>
     </section>
   );
