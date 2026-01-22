@@ -12,9 +12,26 @@ const Hero = () => {
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 1 }}
       >
-        <h1 className="text-5xl md:text-7xl font-bold tracking-tight">
-          {portfolioData.name}
-        </h1>
+        <motion.h1 
+          className="text-5xl md:text-7xl font-bold tracking-tight"
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, delay: 0.2 }}
+        >
+          <motion.span
+            animate={{ 
+              y: [0, -10, 0],
+              color: ['#ffffff', '#a78bfa', '#ffffff']
+            }}
+            transition={{ 
+              duration: 3,
+              repeat: Infinity,
+              ease: "easeInOut"
+            }}
+          >
+            {portfolioData.name}
+          </motion.span>
+        </motion.h1>
 
         <p className="mt-6 text-xl text-gray-400">
           {portfolioData.role}
@@ -40,26 +57,39 @@ const Hero = () => {
               className="px-8 py-4 rounded-full border border-white/30 text-white
               hover:bg-white hover:text-black transition-all duration-300"
             >
-              Resume
+              View Resume
             </button>
           </div>
 
-          {/* Download Resume (only after click) */}
+          {/* Open & Download Resume Options */}
           <AnimatePresence>
             {showDownload && (
-              <motion.a
-                href="/resume.pdf"
-                download
+              <motion.div
                 initial={{ opacity: 0, y: -10 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -10 }}
                 transition={{ duration: 0.25 }}
-                onClick={() => setShowDownload(false)}
-                className="px-6 py-3 rounded-lg bg-white text-black font-medium
-                hover:bg-gray-200 transition-all"
+                className="flex flex-col sm:flex-row gap-4"
               >
-                Download Resume
-              </motion.a>
+                <a
+                  href="/Srinish's Resume (1).pdf"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="px-6 py-3 rounded-lg bg-blue-600 text-white font-medium
+                  hover:bg-blue-700 transition-all"
+                >
+                  Open Resume
+                </a>
+                <a
+                  href="/Srinish's Resume (1).pdf"
+                  download="Srinish_Resume.pdf"
+                  onClick={() => setShowDownload(false)}
+                  className="px-6 py-3 rounded-lg bg-white text-black font-medium
+                  hover:bg-gray-200 transition-all"
+                >
+                  Download Resume
+                </a>
+              </motion.div>
             )}
           </AnimatePresence>
         </div>

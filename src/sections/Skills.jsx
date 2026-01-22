@@ -5,12 +5,12 @@ import {
   FaBrain,
 } from "react-icons/fa";
 
-const SkillSection = ({ icon, title, skills }) => {
+const SkillSection = ({ icon, title, skills, iconColor }) => {
   return (
     <div className="glow bg-white/5 border border-white/10 rounded-3xl p-8 hover:bg-white/10 transition-all duration-300">
       {/* Header */}
       <div className="flex items-center gap-4 mb-6">
-        <div className="text-3xl text-white/80">{icon}</div>
+        <div className="text-3xl" style={{ color: iconColor }}>{icon}</div>
         <h3 className="text-2xl font-semibold tracking-wide">{title}</h3>
       </div>
 
@@ -49,6 +49,7 @@ const Skills = () => {
             icon={<FaCode />}
             title="Programming Languages"
             skills={["C", "C++", "Java (OOPS)", "Python", "SQL"]}
+            iconColor="#FF6B6B"
           />
 
           <SkillSection
@@ -61,12 +62,14 @@ const Skills = () => {
               "React.js",
               "Tailwind CSS",
             ]}
+            iconColor="#4ECDC4"
           />
 
           <SkillSection
             icon={<FaDatabase />}
             title="Databases"
             skills={["MySQL"]}
+            iconColor="#FFD93D"
           />
 
           <SkillSection
@@ -77,6 +80,7 @@ const Skills = () => {
               "Data Science",
               "Competitive Programming",
             ]}
+            iconColor="#A78BFA"
           />
         </div>
 

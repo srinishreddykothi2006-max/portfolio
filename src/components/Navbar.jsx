@@ -1,7 +1,14 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 
-const navItems = ["About", "Skills", "Projects", "Achievements", "Contact"];
+const navItems = [
+  "About",
+  "Skills",
+  "Education",   // ✅ added
+  "Projects",
+  "Achievements",
+  "Contact",
+];
 
 const Navbar = () => {
   const [open, setOpen] = useState(false);
@@ -9,13 +16,9 @@ const Navbar = () => {
   return (
     <nav className="fixed top-0 left-0 w-full z-50 bg-black/80 backdrop-blur border-b border-white/10">
       <div className="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
+        <h1 className="text-white font-bold text-lg tracking-wider">SR</h1>
 
-        {/* Logo */}
-        <h1 className="text-white font-bold text-lg tracking-wider">
-          SR
-        </h1>
-
-        {/* DESKTOP MENU (only md and above) */}
+        {/* Desktop */}
         <div className="hidden md:flex gap-8">
           {navItems.map((item) => (
             <a
@@ -28,7 +31,7 @@ const Navbar = () => {
           ))}
         </div>
 
-        {/* MOBILE HAMBURGER (only below md) */}
+        {/* Mobile */}
         <button
           className="md:hidden text-white text-2xl"
           onClick={() => setOpen(!open)}
@@ -37,7 +40,7 @@ const Navbar = () => {
         </button>
       </div>
 
-      {/* MOBILE MENU */}
+      {/* Mobile Menu */}
       <AnimatePresence>
         {open && (
           <motion.div

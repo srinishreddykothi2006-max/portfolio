@@ -39,7 +39,7 @@ export const portfolioData = {
   achievements: {
     platforms: {
       leetcode: "150+ problems solved",
-      codechef: "2★ Coder",
+      codechef: "2⭐ Coder",
       codeforces: "Newbie",
     },
      ratings: {
@@ -53,6 +53,8 @@ export const portfolioData = {
       "2nd place on Smart Interviews leaderboard with 15000+ points",
       "Top 100 coders in 2nd year",
       "Participated in SIH & IEEE Hackathons",
+      "Selected as ISTE Techincal Volunteer ",
+      "VJ DATA QUESTERS Member",
     ],
   },
 
